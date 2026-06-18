@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('我的课表')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('student-schedule')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('我的课表')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>我的课表</h2>
+                    <p>按星期和节次展示当前已选课程。</p>
+                </div>
+                <a class="button button-secondary" th:href="@{/student/courses}">继续选课</a>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>星期</th>
+                        <th>节次</th>
+                        <th>课程</th>
+                        <th>教师</th>
+                        <th>地点</th>
+                        <th>学期</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="enrollment : ${enrollments}">
+                        <td th:text="${enrollment.course.weekday}">周一</td>
+                        <td th:text="'第' + ${enrollment.course.startSection} + '-' + ${enrollment.course.endSection} + '节'">第1-2节</td>
+                        <td th:text="${enrollment.course.name}">Java 程序设计</td>
+                        <td th:text="${enrollment.course.teacher.fullName}">李老师</td>
+                        <td th:text="${enrollment.course.location}">教学楼 A101</td>
+                        <td th:text="${enrollment.course.semester}">2026 春季</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(enrollments)}">
+                        <td colspan="6" class="empty-cell">暂无已选课程。</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

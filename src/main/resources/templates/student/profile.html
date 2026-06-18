@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('个人信息')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('student-profile')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('个人信息')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="panel">
+            <h2>学生资料</h2>
+            <p>这里展示当前登录学生的基础信息。</p>
+            <dl class="detail-list" th:if="${currentUser != null}">
+                <div><dt>姓名</dt><dd th:text="${currentUser.fullName}">张三</dd></div>
+                <div><dt>用户名</dt><dd th:text="${currentUser.username}">student1</dd></div>
+                <div><dt>学号</dt><dd th:text="${currentUser.studentNo}">S2026001</dd></div>
+                <div><dt>邮箱</dt><dd th:text="${currentUser.email}">student1@example.com</dd></div>
+                <div><dt>账号状态</dt><dd><span class="status status-success">正常</span></dd></div>
+            </dl>
+        </section>
+    </main>
+</div>
+</body>
+</html>
