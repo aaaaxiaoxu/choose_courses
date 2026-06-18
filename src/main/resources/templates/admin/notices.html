@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('选课通知')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('admin-notices')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('选课通知')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="page-grid page-grid-wide">
+            <article class="panel">
+                <h2>发布选课通知</h2>
+                <p>启用的通知会展示在学生端浏览选课页面。</p>
+                <form th:action="@{/admin/notices}" method="post" class="form-stack">
+                    <label>
+                        <span>通知标题</span>
+                        <input type="text" name="title" maxlength="120" required>
+                    </label>
+                    <label>
+                        <span>通知内容</span>
+                        <textarea name="content" rows="6" maxlength="1000" required></textarea>
+                    </label>
+                    <button class="button button-primary" type="submit">发布通知</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>通知列表</h2>
+                        <p>可以启用或停用历史通知。</p>
+                    </div>
+                </div>
+                <div class="notice-admin-list">
+                    <article class="notice-row" th:each="notice : ${notices}">
+                        <div>
+                            <div class="notice-row-title">
+                                <strong th:text="${notice.title}">2026 春季选课通知</strong>
+                                <span class="status status-success" th:if="${notice.active}">启用</span>
+                                <span class="status status-warning" th:if="${!notice.active}">停用</span>
+                            </div>
+                            <p th:text="${notice.content}">通知内容</p>
+                            <small th:text="${#temporals.format(notice.publishedAt, 'yyyy-MM-dd HH:mm')}">2026-06-18 10:00</small>
+                        </div>
+                        <form th:action="@{/admin/notices/{id}/toggle(id=${notice.id})}" method="post">
+                            <button class="button button-ghost" type="submit" th:text="${notice.active} ? '停用' : '启用'">停用</button>
+                        </form>
+                    </article>
+                    <div class="empty-state" th:if="${#lists.isEmpty(notices)}">
+                        <h3>暂无通知</h3>
+                        <p>发布后学生端即可看到启用通知。</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

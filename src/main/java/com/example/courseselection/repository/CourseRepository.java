@@ -14,6 +14,9 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     boolean existsByCode(String code);
 
     @EntityGraph(attributePaths = "teacher")
+    List<Course> findAllByOrderByCodeAsc();
+
+    @EntityGraph(attributePaths = "teacher")
     List<Course> findByPublishedTrueOrderByCodeAsc();
 
     @EntityGraph(attributePaths = "teacher")

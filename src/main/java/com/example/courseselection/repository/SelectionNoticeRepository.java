@@ -6,5 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SelectionNoticeRepository extends JpaRepository<SelectionNotice, Long> {
 
+    List<SelectionNotice> findAllByOrderByPublishedAtDesc();
+
     List<SelectionNotice> findByActiveTrueOrderByPublishedAtDesc();
 }

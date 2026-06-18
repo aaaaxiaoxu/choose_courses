@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('课程管理')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('admin-courses')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('课程管理')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="page-grid page-grid-wide">
+            <article class="panel">
+                <h2>录入课程信息</h2>
+                <p>录入课程后，发布状态为开启时学生端可见。</p>
+                <form th:action="@{/admin/courses}" method="post" class="form-stack">
+                    <label>
+                        <span>课程代码</span>
+                        <input type="text" name="code" maxlength="30" required>
+                    </label>
+                    <label>
+                        <span>课程名称</span>
+                        <input type="text" name="name" maxlength="120" required>
+                    </label>
+                    <label>
+                        <span>授课教师</span>
+                        <select name="teacherId" required>
+                            <option th:each="teacher : ${teachers}"
+                                    th:value="${teacher.id}"
+                                    th:text="${teacher.teacherNo} + ' · ' + ${teacher.fullName}">T2026001 · 李老师</option>
+                        </select>
+                    </label>
+                    <div class="form-row">
+                        <label>
+                            <span>学分</span>
+                            <input type="number" name="credit" min="1" max="8" value="3" required>
+                        </label>
+                        <label>
+                            <span>容量</span>
+                            <input type="number" name="capacity" min="1" value="40" required>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>
+                            <span>星期</span>
+                            <select name="weekday" required>
+                                <option>周一</option>
+                                <option>周二</option>
+                                <option>周三</option>
+                                <option>周四</option>
+                                <option>周五</option>
+                                <option>周六</option>
+                                <option>周日</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>学期</span>
+                            <input type="text" name="semester" value="2026 春季" maxlength="40" required>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>
+                            <span>开始节次</span>
+                            <input type="number" name="startSection" min="1" value="1" required>
+                        </label>
+                        <label>
+                            <span>结束节次</span>
+                            <input type="number" name="endSection" min="1" value="2" required>
+                        </label>
+                    </div>
+                    <label>
+                        <span>上课地点</span>
+                        <input type="text" name="location" maxlength="120">
+                    </label>
+                    <label>
+                        <span>课程说明</span>
+                        <textarea name="notice" rows="3" maxlength="500"></textarea>
+                    </label>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="published" value="true" checked>
+                        <span>发布到学生端</span>
+                    </label>
+                    <button class="button button-primary" type="submit">保存课程</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>课程列表</h2>
+                        <p>可以查看已录入课程，并切换学生端发布状态。</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>代码</th>
+                            <th>课程</th>
+                            <th>教师</th>
+                            <th>时间地点</th>
+                            <th>容量</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="course : ${courses}">
+                            <td th:text="${course.code}">CS101</td>
+                            <td>
+                                <strong th:text="${course.name}">Java 程序设计</strong>
+                                <small th:text="${course.notice}">课程说明</small>
+                            </td>
+                            <td th:text="${course.teacher.fullName}">李老师</td>
+                            <td>
+                                <span th:text="${course.weekday} + ' 第' + ${course.startSection} + '-' + ${course.endSection} + '节'">周一 第1-2节</span>
+                                <small th:text="${course.location}">教学楼 A101</small>
+                            </td>
+                            <td th:text="${course.capacity}">40</td>
+                            <td>
+                                <span class="status status-success" th:if="${course.published}">已发布</span>
+                                <span class="status status-warning" th:if="${!course.published}">未发布</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/admin/courses/{id}/toggle(id=${course.id})}" method="post">
+                                    <button class="button button-ghost" type="submit" th:text="${course.published} ? '下架' : '发布'">下架</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(courses)}">
+                            <td colspan="7" class="empty-cell">暂无课程。</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

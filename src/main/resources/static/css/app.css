@@ -112,6 +112,24 @@ textarea {
     font-weight: 600;
 }
 
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.checkbox-line {
+    display: flex !important;
+    grid-template-columns: none !important;
+    align-items: center;
+    gap: 9px !important;
+}
+
+.checkbox-line input {
+    width: 16px;
+    height: 16px;
+}
+
 .form-stack input,
 .form-stack select,
 .form-stack textarea,
@@ -559,6 +577,38 @@ textarea {
     color: var(--muted);
 }
 
+.notice-admin-list {
+    display: grid;
+    gap: 12px;
+}
+
+.notice-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+}
+
+.notice-row-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.notice-row p {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.notice-row small {
+    color: var(--muted);
+}
+
 @media (max-width: 900px) {
     .login-panel,
     .app-shell,
@@ -593,6 +643,14 @@ textarea {
     }
 
     .section-heading {
+        display: grid;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-row {
         display: grid;
     }
 
