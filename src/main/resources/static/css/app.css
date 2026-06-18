@@ -312,6 +312,10 @@ textarea {
     gap: 18px;
 }
 
+.page-grid-wide {
+    grid-template-columns: minmax(280px, 0.55fr) minmax(0, 1.45fr);
+}
+
 .panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -409,6 +413,10 @@ textarea {
     margin-top: 8px;
 }
 
+.section-heading-spaced {
+    margin-top: 28px;
+}
+
 .notice-list {
     display: grid;
     gap: 10px;
@@ -441,6 +449,10 @@ textarea {
     width: 100%;
     border-collapse: collapse;
     min-width: 760px;
+}
+
+.account-table {
+    min-width: 680px;
 }
 
 .data-table th,

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('账号管理')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('admin-users')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('账号管理')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="page-grid page-grid-wide">
+            <article class="panel">
+                <h2>新增账号</h2>
+                <p>管理员可以创建学生或教师账号。</p>
+                <form th:action="@{/admin/users}" method="post" class="form-stack">
+                    <label>
+                        <span>账号类型</span>
+                        <select name="role" required>
+                            <option value="STUDENT">学生</option>
+                            <option value="TEACHER">教师</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>用户名</span>
+                        <input type="text" name="username" maxlength="50" required>
+                    </label>
+                    <label>
+                        <span>初始密码</span>
+                        <input type="password" name="password" minlength="6" required>
+                    </label>
+                    <label>
+                        <span>姓名</span>
+                        <input type="text" name="fullName" maxlength="80" required>
+                    </label>
+                    <label>
+                        <span>学号（学生填写）</span>
+                        <input type="text" name="studentNo" maxlength="40">
+                    </label>
+                    <label>
+                        <span>工号（教师填写）</span>
+                        <input type="text" name="teacherNo" maxlength="40">
+                    </label>
+                    <label>
+                        <span>邮箱</span>
+                        <input type="email" name="email" maxlength="120">
+                    </label>
+                    <button class="button button-primary" type="submit">创建账号</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>学生账号</h2>
+                        <p>查看和停用学生账号。</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table account-table">
+                        <thead>
+                        <tr>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>用户名</th>
+                            <th>邮箱</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="student : ${students}">
+                            <td th:text="${student.studentNo}">S2026001</td>
+                            <td th:text="${student.fullName}">张三</td>
+                            <td th:text="${student.username}">student1</td>
+                            <td th:text="${student.email}">student@example.com</td>
+                            <td>
+                                <span class="status status-success" th:if="${student.enabled}">启用</span>
+                                <span class="status status-warning" th:if="${!student.enabled}">停用</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/toggle(id=${student.id})}" method="post">
+                                    <button class="button button-ghost" type="submit" th:text="${student.enabled} ? '停用' : '启用'">停用</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-heading section-heading-spaced">
+                    <div>
+                        <h2>教师账号</h2>
+                        <p>查看和停用教师账号。</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table account-table">
+                        <thead>
+                        <tr>
+                            <th>工号</th>
+                            <th>姓名</th>
+                            <th>用户名</th>
+                            <th>邮箱</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="teacher : ${teachers}">
+                            <td th:text="${teacher.teacherNo}">T2026001</td>
+                            <td th:text="${teacher.fullName}">李老师</td>
+                            <td th:text="${teacher.username}">teacher1</td>
+                            <td th:text="${teacher.email}">teacher@example.com</td>
+                            <td>
+                                <span class="status status-success" th:if="${teacher.enabled}">启用</span>
+                                <span class="status status-warning" th:if="${!teacher.enabled}">停用</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/toggle(id=${teacher.id})}" method="post">
+                                    <button class="button button-ghost" type="submit" th:text="${teacher.enabled} ? '停用' : '启用'">停用</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
