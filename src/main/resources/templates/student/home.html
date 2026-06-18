@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('学生首页')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('student-home')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('学生首页')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="page-grid">
+            <article class="panel">
+                <h2>学生端功能</h2>
+                <p>登录后可以查看个人信息、浏览课程、选课退课、查看个人课表和已修课程成绩。</p>
+                <div class="action-row">
+                    <a class="button button-primary" th:href="@{/student/courses}">进入浏览选课</a>
+                    <a class="button button-secondary" th:href="@{/student/schedule}">查看我的课表</a>
+                </div>
+            </article>
+            <article class="panel panel-muted">
+                <h2>当前账号</h2>
+                <dl class="meta-list" th:if="${currentUser != null}">
+                    <div><dt>姓名</dt><dd th:text="${currentUser.fullName}">张三</dd></div>
+                    <div><dt>学号</dt><dd th:text="${currentUser.studentNo}">S2026001</dd></div>
+                    <div><dt>邮箱</dt><dd th:text="${currentUser.email}">student@example.com</dd></div>
+                </dl>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

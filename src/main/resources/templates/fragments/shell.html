@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - 学生选课系统'">学生选课系统</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<aside class="sidebar" th:fragment="sidebar(active)">
+    <div class="brand">
+        <span class="brand-mark">选</span>
+        <span>
+            <strong>学生选课系统</strong>
+            <small>Spring Boot + MySQL</small>
+        </span>
+    </div>
+
+    <nav class="nav-group" sec:authorize="hasRole('STUDENT')">
+        <p>学生端</p>
+        <a th:href="@{/student}" th:classappend="${active == 'student-home'} ? ' is-active'">首页</a>
+        <a th:href="@{/student/profile}" th:classappend="${active == 'student-profile'} ? ' is-active'">个人信息</a>
+        <a th:href="@{/student/courses}" th:classappend="${active == 'student-courses'} ? ' is-active'">浏览选课</a>
+        <a th:href="@{/student/schedule}" th:classappend="${active == 'student-schedule'} ? ' is-active'">我的课表</a>
+        <a th:href="@{/student/grades}" th:classappend="${active == 'student-grades'} ? ' is-active'">成绩查询</a>
+    </nav>
+
+    <nav class="nav-group" sec:authorize="hasRole('TEACHER')">
+        <p>教师端</p>
+        <a th:href="@{/teacher}" th:classappend="${active == 'teacher-home'} ? ' is-active'">首页</a>
+        <a th:href="@{/teacher/enrollments}" th:classappend="${active == 'teacher-enrollments'} ? ' is-active'">选课名单</a>
+        <a th:href="@{/teacher/grades}" th:classappend="${active == 'teacher-grades'} ? ' is-active'">录入成绩</a>
+    </nav>
+
+    <nav class="nav-group" sec:authorize="hasRole('ADMIN')">
+        <p>管理员端</p>
+        <a th:href="@{/admin}" th:classappend="${active == 'admin-home'} ? ' is-active'">首页</a>
+        <a th:href="@{/admin/users}" th:classappend="${active == 'admin-users'} ? ' is-active'">账号管理</a>
+        <a th:href="@{/admin/courses}" th:classappend="${active == 'admin-courses'} ? ' is-active'">课程管理</a>
+        <a th:href="@{/admin/notices}" th:classappend="${active == 'admin-notices'} ? ' is-active'">选课通知</a>
+    </nav>
+</aside>
+
+<header class="topbar" th:fragment="topbar(pageTitle)">
+    <div>
+        <h1 th:text="${pageTitle}">页面标题</h1>
+        <span th:if="${currentUser != null}" th:text="${currentUser.role.label} + ' · ' + ${currentUser.fullName}">角色 · 姓名</span>
+    </div>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="button button-ghost">退出登录</button>
+    </form>
+</header>
+
+<div class="flash-stack" th:fragment="flash">
+    <div class="flash flash-success" th:if="${success}" th:text="${success}"></div>
+    <div class="flash flash-error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

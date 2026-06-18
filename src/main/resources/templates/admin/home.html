@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('管理员首页')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('admin-home')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('管理员首页')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="page-grid">
+            <article class="panel">
+                <h2>管理员端功能</h2>
+                <p>管理员可以维护学生和教师账号，录入课程信息，并发布面向学生的选课通知。</p>
+                <div class="action-row">
+                    <a class="button button-primary" th:href="@{/admin/users}">管理账号</a>
+                    <a class="button button-secondary" th:href="@{/admin/courses}">管理课程</a>
+                </div>
+            </article>
+            <article class="panel panel-muted">
+                <h2>当前账号</h2>
+                <dl class="meta-list" th:if="${currentUser != null}">
+                    <div><dt>姓名</dt><dd th:text="${currentUser.fullName}">系统管理员</dd></div>
+                    <div><dt>角色</dt><dd th:text="${currentUser.role.label}">管理员</dd></div>
+                    <div><dt>邮箱</dt><dd th:text="${currentUser.email}">admin@example.com</dd></div>
+                </dl>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
