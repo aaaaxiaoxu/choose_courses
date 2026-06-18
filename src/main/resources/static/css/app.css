@@ -510,6 +510,43 @@ textarea {
     opacity: 0.55;
 }
 
+.filter-form select {
+    min-width: 260px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    background: #ffffff;
+    color: var(--text);
+}
+
+.inline-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.score-input {
+    width: 110px;
+}
+
+.empty-state {
+    padding: 34px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background: var(--surface-muted);
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: var(--muted);
+}
+
 @media (max-width: 900px) {
     .login-panel,
     .app-shell,
@@ -545,5 +582,10 @@ textarea {
 
     .section-heading {
         display: grid;
+    }
+
+    .filter-form select {
+        width: 100%;
+        min-width: 0;
     }
 }

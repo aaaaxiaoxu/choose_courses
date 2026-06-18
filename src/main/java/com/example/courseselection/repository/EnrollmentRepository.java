@@ -13,6 +13,10 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     Optional<Enrollment> findByStudentAndCourse(UserAccount student, Course course);
 
+    @Override
+    @EntityGraph(attributePaths = {"student", "course", "course.teacher"})
+    Optional<Enrollment> findById(Long id);
+
     @EntityGraph(attributePaths = {"course", "course.teacher"})
     List<Enrollment> findByStudentAndStatusOrderByCourse_WeekdayAscCourse_StartSectionAsc(
             UserAccount student, EnrollmentStatus status);

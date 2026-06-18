@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('选课名单')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/shell :: sidebar('teacher-enrollments')}"></div>
+    <main class="content">
+        <div th:replace="~{fragments/shell :: topbar('选课名单')}"></div>
+        <div th:replace="~{fragments/shell :: flash}"></div>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>选课学生名单</h2>
+                    <p>按课程查看已经选课的学生。</p>
+                </div>
+                <form th:action="@{/teacher/enrollments}" method="get" class="filter-form" th:if="${!#lists.isEmpty(courses)}">
+                    <select name="courseId" onchange="this.form.submit()">
+                        <option th:each="course : ${courses}"
+                                th:value="${course.id}"
+                                th:selected="${selectedCourse != null && selectedCourse.id == course.id}"
+                                th:text="${course.code} + ' · ' + ${course.name}">CS101 · Java 程序设计</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="table-wrap" th:if="${selectedCourse != null}">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>学号</th>
+                        <th>姓名</th>
+                        <th>邮箱</th>
+                        <th>课程</th>
+                        <th>选课时间</th>
+                        <th>成绩</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="enrollment : ${enrollments}">
+                        <td th:text="${enrollment.student.studentNo}">S2026001</td>
+                        <td th:text="${enrollment.student.fullName}">张三</td>
+                        <td th:text="${enrollment.student.email}">student@example.com</td>
+                        <td th:text="${enrollment.course.name}">Java 程序设计</td>
+                        <td th:text="${#temporals.format(enrollment.enrolledAt, 'yyyy-MM-dd HH:mm')}">2026-06-18 10:00</td>
+                        <td>
+                            <span class="score" th:if="${enrollment.score != null}" th:text="${enrollment.score}">92.00</span>
+                            <span class="status status-warning" th:if="${enrollment.score == null}">未录入</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(enrollments)}">
+                        <td colspan="6" class="empty-cell">该课程暂无学生选课。</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" th:if="${selectedCourse == null}">
+                <h3>暂无授课课程</h3>
+                <p>请联系管理员先为当前教师分配课程。</p>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
